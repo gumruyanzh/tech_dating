@@ -1,8 +1,20 @@
 # Tech Dating
 
-A modern dating application for tech professionals to connect based on their technical skills, experience, and interests.
+A modern dating platform designed specifically for tech professionals to connect and build meaningful relationships.
 
 ## Features
+
+### User Account Creation (TDP-1)
+- User registration with secure authentication
+- Secure password hashing with bcrypt
+- JWT-based authentication
+- Comprehensive profile fields including:
+  - Basic info (name, email, age, gender, location)
+  - Tech stack preferences
+  - Bio and personal description
+  - Social links (GitHub, LinkedIn)
+- Input validation on both frontend and backend
+- Responsive React UI with form validation
 
 ### User Tech Profile (TDP-2)
 - **Comprehensive Profile Creation**: Users can build detailed tech profiles including:
@@ -24,202 +36,277 @@ A modern dating application for tech professionals to connect based on their tec
   - Technologies used per position
   - Timeline view of career progression
 
-## Technology Stack
+## Tech Stack
 
 ### Backend
-- **FastAPI**: Modern, fast Python web framework
-- **SQLAlchemy**: SQL toolkit and ORM
-- **PostgreSQL**: Primary database
-- **Pydantic**: Data validation using Python type annotations
-- **Pillow**: Image processing for profile photos
-- **Pytest**: Testing framework
+- **Runtime**: Node.js with TypeScript
+- **Framework**: Express.js (Node.js) / FastAPI (Python)
+- **Database**: PostgreSQL with Prisma ORM
+- **Authentication**: JWT (JSON Web Tokens)
+- **Password Hashing**: bcrypt
+- **Validation**: Zod
+- **Testing**: Jest with Supertest
 
 ### Frontend
-- **React**: UI library
-- **TypeScript**: Type-safe JavaScript
-- **Axios**: HTTP client for API calls
+- **Framework**: React 18 with TypeScript
+- **Build Tool**: Vite
+- **Form Handling**: React Hook Form
+- **Validation**: Zod with @hookform/resolvers
+- **HTTP Client**: Axios
+- **Testing**: Vitest
 
 ## Project Structure
 
 ```
 tech_dating/
 ├── backend/
-│   ├── app/
-│   │   ├── api/           # API endpoints
-│   │   ├── core/          # Core configuration
-│   │   ├── models/        # Database models
-│   │   ├── schemas/       # Pydantic schemas
-│   │   ├── services/      # Business logic
-│   │   └── main.py        # Application entry point
-│   ├── tests/             # Test suite
-│   ├── uploads/           # User uploaded files
-│   └── requirements.txt   # Python dependencies
-└── frontend/
-    ├── src/
-    │   ├── components/    # React components
-    │   ├── services/      # API service layer
-    │   ├── types/         # TypeScript types
-    │   └── App.tsx        # Main application
-    ├── public/            # Static files
-    └── package.json       # Node dependencies
+│   ├── prisma/
+│   │   └── schema.prisma          # Database schema
+│   ├── src/
+│   │   ├── controllers/           # Route controllers
+│   │   ├── middleware/            # Express middleware
+│   │   ├── routes/                # API routes
+│   │   ├── types/                 # TypeScript type definitions
+│   │   ├── utils/                 # Utility functions
+│   │   └── server.ts              # Express app entry point
+│   ├── uploads/                   # User uploaded files
+│   ├── package.json
+│   └── tsconfig.json
+├── frontend/
+│   ├── src/
+│   │   ├── components/            # React components
+│   │   ├── services/              # API services
+│   │   ├── types/                 # TypeScript types
+│   │   ├── utils/                 # Utility functions
+│   │   ├── App.tsx                # Main App component
+│   │   └── main.tsx               # Entry point
+│   ├── package.json
+│   └── vite.config.ts
+└── package.json                   # Root package.json
 ```
 
 ## Getting Started
 
 ### Prerequisites
-- Python 3.9+
-- Node.js 16+
-- PostgreSQL 13+
 
-### Backend Setup
+- Node.js (v18 or higher)
+- PostgreSQL (v14 or higher)
+- npm or yarn
 
-1. Navigate to the backend directory:
+### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/gumruyanzh/tech_dating.git
+   cd tech_dating
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm run setup
+   ```
+   This will install dependencies for root, backend, and frontend.
+
+3. **Set up environment variables**
+
+   Backend:
+   ```bash
+   cd backend
+   cp .env.example .env
+   ```
+
+   Edit `backend/.env` with your database credentials:
+   ```env
+   PORT=3000
+   NODE_ENV=development
+   DATABASE_URL="postgresql://username:password@localhost:5432/tech_dating?schema=public"
+   JWT_SECRET=your-secret-key-here
+   JWT_EXPIRES_IN=7d
+   CORS_ORIGIN=http://localhost:5173
+   ```
+
+   Frontend:
+   ```bash
+   cd frontend
+   cp .env.example .env
+   ```
+
+4. **Set up the database**
+   ```bash
+   cd backend
+   npm run prisma:generate
+   npm run prisma:migrate
+   ```
+
+5. **Start the development servers**
+
+   From the root directory:
+   ```bash
+   npm run dev
+   ```
+
+   Or start them separately:
+   ```bash
+   # Terminal 1 - Backend
+   npm run dev:backend
+
+   # Terminal 2 - Frontend
+   npm run dev:frontend
+   ```
+
+   - Backend API: http://localhost:3000
+   - Frontend: http://localhost:5173
+
+## API Documentation
+
+### Authentication Endpoints
+
+#### Register User
+```http
+POST /api/auth/register
+Content-Type: application/json
+
+{
+  "email": "user@example.com",
+  "password": "SecurePass123",
+  "firstName": "John",
+  "lastName": "Doe",
+  "age": 28,
+  "gender": "Male",
+  "location": "San Francisco, CA",
+  "techStack": ["JavaScript", "Python", "React"],
+  "bio": "Full-stack developer passionate about building great products",
+  "githubUrl": "https://github.com/johndoe",
+  "linkedinUrl": "https://linkedin.com/in/johndoe"
+}
+```
+
+**Response (201 Created):**
+```json
+{
+  "status": "success",
+  "data": {
+    "user": {
+      "id": "uuid",
+      "email": "user@example.com",
+      "firstName": "John",
+      "lastName": "Doe",
+      "age": 28,
+      "gender": "Male",
+      "location": "San Francisco, CA",
+      "techStack": ["JavaScript", "Python", "React"],
+      "bio": "Full-stack developer passionate about building great products",
+      "githubUrl": "https://github.com/johndoe",
+      "linkedinUrl": "https://linkedin.com/in/johndoe",
+      "createdAt": "2024-01-01T00:00:00.000Z"
+    },
+    "token": "jwt_token_here"
+  }
+}
+```
+
+**Error Responses:**
+- `400 Bad Request`: Validation errors
+- `409 Conflict`: Email already exists
+- `500 Internal Server Error`: Server error
+
+### Health Check
+```http
+GET /health
+```
+
+Returns server status.
+
+## Validation Rules
+
+### User Registration
+
+**Required Fields:**
+- `email`: Valid email format
+- `password`: Minimum 8 characters, must contain uppercase, lowercase, and number
+- `firstName`: 1-50 characters
+- `lastName`: 1-50 characters
+
+**Optional Fields:**
+- `age`: Integer between 18-120
+- `gender`: String up to 50 characters
+- `location`: String up to 100 characters
+- `techStack`: Array of strings (max 20 items)
+- `bio`: String up to 1000 characters
+- `githubUrl`: Valid URL format
+- `linkedinUrl`: Valid URL format
+
+## Testing
+
+### Backend Tests
 ```bash
 cd backend
+npm test                # Run all tests
+npm run test:watch     # Watch mode
 ```
 
-2. Create a virtual environment:
-```bash
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-```
-
-3. Install dependencies:
-```bash
-pip install -r requirements.txt
-```
-
-4. Configure environment variables:
-```bash
-cp .env.example .env
-# Edit .env with your database credentials
-```
-
-5. Run the application:
-```bash
-python -m app.main
-```
-
-The API will be available at `http://localhost:8000`
-API documentation: `http://localhost:8000/docs`
-
-### Frontend Setup
-
-1. Navigate to the frontend directory:
+### Frontend Tests
 ```bash
 cd frontend
+npm test                # Run all tests
+npm run test:ui        # Run with UI
 ```
 
-2. Install dependencies:
-```bash
-npm install
-```
+## Development
 
-3. Start the development server:
-```bash
-npm start
-```
+### Database Management
 
-The frontend will be available at `http://localhost:3000`
-
-### Running Tests
-
-Backend tests:
+**Generate Prisma Client:**
 ```bash
 cd backend
-pytest
+npm run prisma:generate
 ```
 
-## API Endpoints
+**Create Migration:**
+```bash
+cd backend
+npm run prisma:migrate
+```
 
-### Users
-- `POST /api/v1/users/register` - Register a new user
-- `POST /api/v1/users/login` - User login
-- `GET /api/v1/users/me` - Get current user
+**Open Prisma Studio:**
+```bash
+cd backend
+npm run prisma:studio
+```
 
-### Tech Profiles
-- `POST /api/v1/tech-profiles/{user_id}` - Create tech profile
-- `GET /api/v1/tech-profiles/{user_id}` - Get tech profile
-- `PUT /api/v1/tech-profiles/{user_id}` - Update tech profile
-- `POST /api/v1/tech-profiles/{user_id}/photo` - Upload profile photo
-- `GET /api/v1/tech-profiles/` - List all profiles
+### Build for Production
 
-### Skills
-- `POST /api/v1/tech-profiles/{user_id}/skills` - Add skill
-- `DELETE /api/v1/tech-profiles/{user_id}/skills/{skill_id}` - Delete skill
+```bash
+# Build everything
+npm run build
 
-### Work Experience
-- `POST /api/v1/tech-profiles/{user_id}/experiences` - Add work experience
-- `DELETE /api/v1/tech-profiles/{user_id}/experiences/{experience_id}` - Delete experience
+# Build separately
+npm run build:backend
+npm run build:frontend
+```
 
-## Database Schema
+## Security Features
 
-### Users Table
-- id (Primary Key)
-- email (Unique)
-- hashed_password
-- full_name
-- is_active
-- created_at, updated_at
-
-### Tech Profiles Table
-- id (Primary Key)
-- user_id (Foreign Key to Users, Unique)
-- bio
-- profile_photo_url
-- github_url, linkedin_url, portfolio_url
-- years_of_experience
-- job_title, company
-- created_at, updated_at
-
-### Tech Skills Table
-- id (Primary Key)
-- tech_profile_id (Foreign Key)
-- skill_name
-- proficiency_level
-- years_used
-- category
-
-### Work Experiences Table
-- id (Primary Key)
-- tech_profile_id (Foreign Key)
-- company, job_title
-- description
-- start_date, end_date
-- is_current
-- technologies_used
-
-## Features Implemented (TDP-2)
-
-✅ User registration and authentication
-✅ Tech profile creation with comprehensive fields
-✅ Profile photo upload with image optimization
-✅ Technical skills management with proficiency levels
-✅ Work experience tracking with timeline
-✅ Social links integration (GitHub, LinkedIn, Portfolio)
-✅ RESTful API with automatic documentation
-✅ Comprehensive test suite
-✅ React frontend with TypeScript
-✅ Responsive UI design
-
-## Future Enhancements
-
-- JWT authentication for secure API access
-- Profile matching algorithm based on skills
-- Real-time chat between matches
-- Advanced search and filtering
-- Recommendations engine
-- Mobile app (React Native)
-- Integration with GitHub API for automatic skill detection
+- Passwords hashed using bcrypt (10 salt rounds)
+- JWT tokens for stateless authentication
+- Input validation on both client and server
+- CORS protection
+- SQL injection protection via Prisma ORM
+- XSS protection through React's built-in escaping
 
 ## Contributing
 
 1. Fork the repository
-2. Create a feature branch
-3. Make your changes
+2. Create your feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add some amazing feature'`)
 4. Write/update tests
-5. Submit a pull request
+5. Push to the branch (`git push origin feature/amazing-feature`)
+6. Open a Pull Request
 
 ## License
 
-This project is proprietary and confidential.
+This project is licensed under the MIT License.
+
+## Support
+
+For issues, questions, or contributions, please open an issue in the GitHub repository.

@@ -1,11 +1,47 @@
-export interface User {
-  id: number;
+// Authentication & User types (TDP-1)
+export interface RegisterFormData {
   email: string;
-  full_name: string;
-  is_active: boolean;
-  created_at: string;
+  password: string;
+  confirmPassword: string;
+  firstName: string;
+  lastName: string;
+  age?: number;
+  gender?: string;
+  location?: string;
+  techStack?: string[];
+  bio?: string;
+  githubUrl?: string;
+  linkedinUrl?: string;
 }
 
+export interface User {
+  id: string;
+  email: string;
+  firstName: string;
+  lastName: string;
+  age?: number;
+  gender?: string;
+  location?: string;
+  techStack: string[];
+  bio?: string;
+  githubUrl?: string;
+  linkedinUrl?: string;
+  createdAt: string;
+}
+
+export interface AuthResponse {
+  user: User;
+  token: string;
+}
+
+export interface ApiResponse<T> {
+  status: 'success' | 'error';
+  data?: T;
+  message?: string;
+  errors?: Array<{ field: string; message: string }>;
+}
+
+// Tech Profile types (TDP-2)
 export interface TechSkill {
   id?: number;
   skill_name: string;
@@ -27,7 +63,7 @@ export interface WorkExperience {
 
 export interface TechProfile {
   id?: number;
-  user_id?: number;
+  user_id?: string;
   bio?: string;
   profile_photo_url?: string;
   github_url?: string;
