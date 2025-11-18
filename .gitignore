@@ -3,8 +3,22 @@ node_modules/
 .pnp
 .pnp.js
 
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+*.egg-info/
+
 # Testing
 coverage/
+.coverage
+htmlcov/
+.pytest_cache/
 
 # Production
 build/
@@ -16,6 +30,7 @@ dist/
 .env.development.local
 .env.test.local
 .env.production.local
+frontend/.env
 
 # Logs
 npm-debug.log*
@@ -39,6 +54,10 @@ Thumbs.db
 *.db
 *.sqlite
 prisma/migrations/
+
+# Uploads
+backend/uploads/profile_photos/*
+!backend/uploads/profile_photos/.gitkeep
 
 # Misc
 .cache/

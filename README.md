@@ -4,7 +4,8 @@ A modern dating platform designed specifically for tech professionals to connect
 
 ## Features
 
-- User account creation with basic information
+### User Account Creation (TDP-1)
+- User registration with secure authentication
 - Secure password hashing with bcrypt
 - JWT-based authentication
 - Comprehensive profile fields including:
@@ -14,13 +15,32 @@ A modern dating platform designed specifically for tech professionals to connect
   - Social links (GitHub, LinkedIn)
 - Input validation on both frontend and backend
 - Responsive React UI with form validation
-- RESTful API architecture
+
+### User Tech Profile (TDP-2)
+- **Comprehensive Profile Creation**: Users can build detailed tech profiles including:
+  - Personal bio and basic information
+  - Profile photo upload with automatic optimization
+  - Current job title and company
+  - Years of experience
+  - Social links (GitHub, LinkedIn, Portfolio)
+
+- **Technical Skills Management**:
+  - Add multiple skills with proficiency levels (beginner, intermediate, advanced, expert)
+  - Track years of experience per skill
+  - Categorize skills (programming languages, frameworks, tools, databases, etc.)
+  - Easy add/remove functionality
+
+- **Work Experience Tracking**:
+  - Detailed work history with company, job title, and description
+  - Date ranges with support for current positions
+  - Technologies used per position
+  - Timeline view of career progression
 
 ## Tech Stack
 
 ### Backend
 - **Runtime**: Node.js with TypeScript
-- **Framework**: Express.js
+- **Framework**: Express.js (Node.js) / FastAPI (Python)
 - **Database**: PostgreSQL with Prisma ORM
 - **Authentication**: JWT (JSON Web Tokens)
 - **Password Hashing**: bcrypt
@@ -49,6 +69,7 @@ tech_dating/
 │   │   ├── types/                 # TypeScript type definitions
 │   │   ├── utils/                 # Utility functions
 │   │   └── server.ts              # Express app entry point
+│   ├── uploads/                   # User uploaded files
 │   ├── package.json
 │   └── tsconfig.json
 ├── frontend/
@@ -278,8 +299,9 @@ npm run build:frontend
 1. Fork the repository
 2. Create your feature branch (`git checkout -b feature/amazing-feature`)
 3. Commit your changes (`git commit -m 'Add some amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+4. Write/update tests
+5. Push to the branch (`git push origin feature/amazing-feature`)
+6. Open a Pull Request
 
 ## License
 
