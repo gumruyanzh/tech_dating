@@ -456,3 +456,204 @@ main {
     grid-template-columns: 1fr;
   }
 }
+
+/* Nature Theme Styles (TDP-36) */
+.nature-theme-section {
+  background: linear-gradient(135deg, #f0f5e9 0%, #e8f4f8 100%);
+  padding: 2rem;
+  border-radius: 12px;
+  margin-bottom: 2rem;
+  border-left: 4px solid #667eea;
+}
+
+.nature-theme-section h3 {
+  color: #333;
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+
+.nature-display {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.theme-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.theme-label {
+  font-weight: 600;
+  color: #555;
+}
+
+.theme-value {
+  padding: 0.5rem 1rem;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border-radius: 20px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.nature-elements {
+  padding: 1rem;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.elements-label {
+  font-weight: 600;
+  color: #555;
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.elements-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.element-badge {
+  padding: 0.5rem 1rem;
+  background: linear-gradient(135deg, #e8f4f8, #f0f5e9);
+  border: 2px solid #667eea;
+  border-radius: 20px;
+  color: #333;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* Theme-specific color schemes */
+.tech-profile-view.theme-forest {
+  --theme-primary: #2d5016;
+  --theme-secondary: #5a7c3a;
+  --theme-accent: #8fbc5a;
+  --theme-background: #f0f5e9;
+}
+
+.tech-profile-view.theme-forest .profile-header {
+  background: linear-gradient(135deg, var(--theme-secondary), var(--theme-accent));
+}
+
+.tech-profile-view.theme-forest .nature-theme-section {
+  background: var(--theme-background);
+  border-left-color: var(--theme-primary);
+}
+
+.tech-profile-view.theme-forest .theme-value {
+  background: linear-gradient(135deg, var(--theme-primary), var(--theme-secondary));
+}
+
+.tech-profile-view.theme-forest .element-badge {
+  background: var(--theme-background);
+  border-color: var(--theme-secondary);
+}
+
+.tech-profile-view.theme-ocean {
+  --theme-primary: #004e89;
+  --theme-secondary: #1a759f;
+  --theme-accent: #76c7f3;
+  --theme-background: #e8f4f8;
+}
+
+.tech-profile-view.theme-ocean .profile-header {
+  background: linear-gradient(135deg, var(--theme-secondary), var(--theme-accent));
+}
+
+.tech-profile-view.theme-ocean .nature-theme-section {
+  background: var(--theme-background);
+  border-left-color: var(--theme-primary);
+}
+
+.tech-profile-view.theme-ocean .theme-value {
+  background: linear-gradient(135deg, var(--theme-primary), var(--theme-secondary));
+}
+
+.tech-profile-view.theme-ocean .element-badge {
+  background: var(--theme-background);
+  border-color: var(--theme-secondary);
+}
+
+.tech-profile-view.theme-mountain {
+  --theme-primary: #4a5859;
+  --theme-secondary: #6b7c7d;
+  --theme-accent: #a8b5b6;
+  --theme-background: #f0f2f2;
+}
+
+.tech-profile-view.theme-mountain .profile-header {
+  background: linear-gradient(135deg, var(--theme-secondary), var(--theme-accent));
+}
+
+.tech-profile-view.theme-mountain .nature-theme-section {
+  background: var(--theme-background);
+  border-left-color: var(--theme-primary);
+}
+
+.tech-profile-view.theme-mountain .theme-value {
+  background: linear-gradient(135deg, var(--theme-primary), var(--theme-secondary));
+}
+
+.tech-profile-view.theme-mountain .element-badge {
+  background: var(--theme-background);
+  border-color: var(--theme-secondary);
+}
+
+.tech-profile-view.theme-desert {
+  --theme-primary: #c1661e;
+  --theme-secondary: #d99555;
+  --theme-accent: #e8b678;
+  --theme-background: #faf4ed;
+}
+
+.tech-profile-view.theme-desert .profile-header {
+  background: linear-gradient(135deg, var(--theme-secondary), var(--theme-accent));
+}
+
+.tech-profile-view.theme-desert .nature-theme-section {
+  background: var(--theme-background);
+  border-left-color: var(--theme-primary);
+}
+
+.tech-profile-view.theme-desert .theme-value {
+  background: linear-gradient(135deg, var(--theme-primary), var(--theme-secondary));
+}
+
+.tech-profile-view.theme-desert .element-badge {
+  background: var(--theme-background);
+  border-color: var(--theme-secondary);
+}
+
+.tech-profile-view.theme-garden {
+  --theme-primary: #8b2e8f;
+  --theme-secondary: #c75fc7;
+  --theme-accent: #e89ee8;
+  --theme-background: #f9f0f9;
+}
+
+.tech-profile-view.theme-garden .profile-header {
+  background: linear-gradient(135deg, var(--theme-secondary), var(--theme-accent));
+}
+
+.tech-profile-view.theme-garden .nature-theme-section {
+  background: var(--theme-background);
+  border-left-color: var(--theme-primary);
+}
+
+.tech-profile-view.theme-garden .theme-value {
+  background: linear-gradient(135deg, var(--theme-primary), var(--theme-secondary));
+}
+
+.tech-profile-view.theme-garden .element-badge {
+  background: var(--theme-background);
+  border-color: var(--theme-secondary);
+}

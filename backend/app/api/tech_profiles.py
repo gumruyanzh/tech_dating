@@ -44,7 +44,9 @@ def create_tech_profile(
         portfolio_url=profile_data.portfolio_url,
         years_of_experience=profile_data.years_of_experience,
         job_title=profile_data.job_title,
-        company=profile_data.company
+        company=profile_data.company,
+        nature_theme=profile_data.nature_theme,
+        nature_elements=profile_data.nature_elements
     )
 
     db.add(tech_profile)

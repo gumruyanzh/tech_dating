@@ -55,6 +55,8 @@ class TechProfileCreate(BaseModel):
     years_of_experience: int = 0
     job_title: Optional[str] = None
     company: Optional[str] = None
+    nature_theme: Optional[str] = None
+    nature_elements: Optional[str] = None
     skills: List[TechSkillCreate] = []
     work_experiences: List[WorkExperienceCreate] = []
 
@@ -67,6 +69,8 @@ class TechProfileUpdate(BaseModel):
     years_of_experience: Optional[int] = None
     job_title: Optional[str] = None
     company: Optional[str] = None
+    nature_theme: Optional[str] = None
+    nature_elements: Optional[str] = None
 
 
 class TechProfileResponse(BaseModel):
@@ -80,6 +84,8 @@ class TechProfileResponse(BaseModel):
     years_of_experience: int
     job_title: Optional[str] = None
     company: Optional[str] = None
+    nature_theme: Optional[str] = None
+    nature_elements: Optional[str] = None
     skills: List[TechSkillResponse] = []
     work_experiences: List[WorkExperienceResponse] = []
     created_at: datetime

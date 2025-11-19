@@ -17,6 +17,8 @@ class TechProfile(Base):
     years_of_experience = Column(Integer, default=0)
     job_title = Column(String, nullable=True)
     company = Column(String, nullable=True)
+    nature_theme = Column(String, nullable=True)  # forest, ocean, mountain, desert, garden
+    nature_elements = Column(Text, nullable=True)  # Comma-separated list of elements (trees, water, rocks, etc.)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
     updated_at = Column(DateTime(timezone=True), onupdate=func.now())
 

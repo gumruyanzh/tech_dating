@@ -72,8 +72,26 @@ export interface TechProfile {
   years_of_experience: number;
   job_title?: string;
   company?: string;
+  nature_theme?: string;
+  nature_elements?: string;
   skills: TechSkill[];
   work_experiences: WorkExperience[];
   created_at?: string;
   updated_at?: string;
+}
+
+// Nature theme types (TDP-36)
+export type NatureTheme = 'forest' | 'ocean' | 'mountain' | 'desert' | 'garden';
+
+export interface NatureThemeOption {
+  id: NatureTheme;
+  name: string;
+  description: string;
+  icon: string;
+  colors: {
+    primary: string;
+    secondary: string;
+    accent: string;
+    background: string;
+  };
 }

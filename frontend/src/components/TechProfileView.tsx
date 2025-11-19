@@ -38,8 +38,12 @@ const TechProfileView: React.FC<TechProfileViewProps> = ({ userId }) => {
     return <div>No profile found</div>;
   }
 
+  const getThemeClass = (theme?: string) => {
+    return theme ? `theme-${theme}` : '';
+  };
+
   return (
-    <div className="tech-profile-view">
+    <div className={`tech-profile-view ${getThemeClass(profile.nature_theme)}`}>
       <div className="profile-header">
         {profile.profile_photo_url && (
           <img
@@ -55,6 +59,30 @@ const TechProfileView: React.FC<TechProfileViewProps> = ({ userId }) => {
           <p className="experience">{profile.years_of_experience} years of experience</p>
         </div>
       </div>
+
+      {profile.nature_theme && (
+        <section className="nature-theme-section">
+          <h3>Nature Connection</h3>
+          <div className="nature-display">
+            <div className="theme-badge">
+              <span className="theme-label">Theme:</span>
+              <span className="theme-value">{profile.nature_theme}</span>
+            </div>
+            {profile.nature_elements && (
+              <div className="nature-elements">
+                <span className="elements-label">Favorite Elements:</span>
+                <div className="elements-list">
+                  {profile.nature_elements.split(',').map((element, index) => (
+                    <span key={index} className="element-badge">
+                      {element}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
 
       {profile.bio && (
         <section className="bio-section">

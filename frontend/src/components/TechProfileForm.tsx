@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { TechProfile, TechSkill, WorkExperience } from '../types';
+import { TechProfile, TechSkill, WorkExperience, NatureTheme } from '../types';
 import { createTechProfile, uploadProfilePhoto } from '../services/api';
+import NatureThemeSelector from './NatureThemeSelector';
 
 interface TechProfileFormProps {
   userId: number;
@@ -16,9 +17,13 @@ const TechProfileForm: React.FC<TechProfileFormProps> = ({ userId, onSuccess }) 
     years_of_experience: 0,
     job_title: '',
     company: '',
+    nature_theme: '',
+    nature_elements: '',
     skills: [],
     work_experiences: [],
   });
+
+  const [selectedElements, setSelectedElements] = useState<string[]>([]);
 
   const [currentSkill, setCurrentSkill] = useState<TechSkill>({
     skill_name: '',
@@ -43,6 +48,16 @@ const TechProfileForm: React.FC<TechProfileFormProps> = ({ userId, onSuccess }) 
 
   const handleProfileChange = (field: keyof TechProfile, value: any) => {
     setProfile({ ...profile, [field]: value });
+  };
+
+  const handleThemeChange = (theme: NatureTheme) => {
+    setProfile({ ...profile, nature_theme: theme });
+    setSelectedElements([]); // Reset elements when theme changes
+  };
+
+  const handleElementsChange = (elements: string[]) => {
+    setSelectedElements(elements);
+    setProfile({ ...profile, nature_elements: elements.join(',') });
   };
 
   const addSkill = () => {
@@ -177,6 +192,16 @@ const TechProfileForm: React.FC<TechProfileFormProps> = ({ userId, onSuccess }) 
               onChange={(e) => handleProfileChange('years_of_experience', parseInt(e.target.value) || 0)}
             />
           </div>
+        </section>
+
+        {/* Nature Theme */}
+        <section>
+          <NatureThemeSelector
+            selectedTheme={profile.nature_theme}
+            selectedElements={selectedElements}
+            onThemeChange={handleThemeChange}
+            onElementsChange={handleElementsChange}
+          />
         </section>
 
         {/* Social Links */}
