@@ -36,6 +36,36 @@ A modern dating platform designed specifically for tech professionals to connect
   - Technologies used per position
   - Timeline view of career progression
 
+### Match System & Analytics (TDP-34) - Premium Feature
+- **Matching Functionality**:
+  - Like or pass on user profiles
+  - Automatic mutual match detection
+  - View sent and received likes
+  - Browse all mutual matches
+  - Profile view tracking
+
+- **Premium Analytics Dashboard** (Premium users only):
+  - Comprehensive match statistics and insights
+  - Key metrics:
+    - Total profile views
+    - Likes sent and received
+    - Mutual matches count
+    - Match rate percentage
+    - Response rate analysis
+  - Daily activity breakdown
+  - Peak activity day identification
+  - Best match day tracking
+  - Average daily metrics
+  - Personalized recommendations for profile improvement
+  - Customizable date ranges (7, 30, 90, 365 days)
+
+- **Analytics Features**:
+  - Real-time data aggregation
+  - Trend analysis over time
+  - Engagement metrics tracking
+  - AI-powered recommendations based on user activity
+  - Visual dashboard with key performance indicators
+
 ## Tech Stack
 
 ### Backend
@@ -216,6 +246,152 @@ GET /health
 ```
 
 Returns server status.
+
+### Match Endpoints
+
+#### Like a User
+```http
+POST /api/v1/matches/like/{target_user_id}
+Authorization: Bearer {jwt_token}
+```
+
+**Response (201 Created):**
+```json
+{
+  "id": 1,
+  "user_id": 1,
+  "matched_user_id": 2,
+  "status": "liked",
+  "created_at": "2024-01-01T00:00:00.000Z"
+}
+```
+
+If mutual match created, `status` will be `"mutual"`.
+
+#### Pass on a User
+```http
+POST /api/v1/matches/pass/{target_user_id}
+Authorization: Bearer {jwt_token}
+```
+
+**Response:** 204 No Content
+
+#### Get Mutual Matches
+```http
+GET /api/v1/matches/mutual
+Authorization: Bearer {jwt_token}
+```
+
+**Response (200 OK):**
+```json
+[
+  {
+    "match_id": 1,
+    "user_id": 1,
+    "matched_user_id": 2,
+    "matched_at": "2024-01-01T00:00:00.000Z",
+    "matched_user_name": "Jane Doe",
+    "matched_user_photo": "https://example.com/photo.jpg"
+  }
+]
+```
+
+#### Get Sent Likes
+```http
+GET /api/v1/matches/sent
+Authorization: Bearer {jwt_token}
+```
+
+Returns all likes sent by the current user.
+
+#### Get Received Likes
+```http
+GET /api/v1/matches/received
+Authorization: Bearer {jwt_token}
+```
+
+Returns all likes received by the current user.
+
+#### Record Profile View
+```http
+POST /api/v1/matches/view/{target_user_id}
+Authorization: Bearer {jwt_token}
+```
+
+**Response:** 204 No Content
+
+### Analytics Endpoints (Premium Only)
+
+#### Get Analytics Summary
+```http
+GET /api/v1/analytics/summary?days=30
+Authorization: Bearer {jwt_token}
+```
+
+**Query Parameters:**
+- `days` (optional): Number of days to include (1-365, default: 30)
+
+**Response (200 OK):**
+```json
+{
+  "total_profile_views": 150,
+  "total_likes_sent": 45,
+  "total_likes_received": 62,
+  "total_passes_sent": 12,
+  "total_passes_received": 8,
+  "total_mutual_matches": 15,
+  "match_rate": 33.33,
+  "response_rate": 88.57,
+  "daily_analytics": [
+    {
+      "date": "2024-01-01",
+      "profile_views": 10,
+      "likes_sent": 3,
+      "likes_received": 5,
+      "passes_sent": 1,
+      "passes_received": 0,
+      "mutual_matches": 1
+    }
+  ]
+}
+```
+
+**Error Responses:**
+- `401 Unauthorized`: Not authenticated
+- `403 Forbidden`: Premium subscription required
+
+#### Get Analytics Insights
+```http
+GET /api/v1/analytics/insights?days=30
+Authorization: Bearer {jwt_token}
+```
+
+**Query Parameters:**
+- `days` (optional): Number of days to include (1-365, default: 30)
+
+**Response (200 OK):**
+```json
+{
+  "summary": {
+    "total_profile_views": 150,
+    "total_likes_sent": 45,
+    "total_likes_received": 62,
+    "total_mutual_matches": 15,
+    "match_rate": 33.33,
+    "response_rate": 88.57,
+    "daily_analytics": [...]
+  },
+  "peak_activity_day": "Friday",
+  "best_match_day": "2024-01-15",
+  "average_daily_views": 5.0,
+  "average_daily_likes_received": 2.1,
+  "recommendation": "Great job! Your 33.33% match rate is above average. Keep engaging with profiles that align with your interests."
+}
+```
+
+**Error Responses:**
+- `401 Unauthorized`: Not authenticated
+- `403 Forbidden`: Premium subscription required or expired
 
 ## Validation Rules
 

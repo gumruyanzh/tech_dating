@@ -77,3 +77,54 @@ export interface TechProfile {
   created_at?: string;
   updated_at?: string;
 }
+
+// Match types (TDP-34)
+export interface Match {
+  id: number;
+  user_id: number;
+  matched_user_id: number;
+  status: 'liked' | 'passed' | 'mutual';
+  created_at: string;
+  updated_at?: string;
+}
+
+export interface MutualMatch {
+  match_id: number;
+  user_id: number;
+  matched_user_id: number;
+  matched_at: string;
+  matched_user_name?: string;
+  matched_user_photo?: string;
+}
+
+// Analytics types (TDP-34)
+export interface DailyAnalytics {
+  date: string;
+  profile_views: number;
+  likes_sent: number;
+  likes_received: number;
+  passes_sent: number;
+  passes_received: number;
+  mutual_matches: number;
+}
+
+export interface AnalyticsSummary {
+  total_profile_views: number;
+  total_likes_sent: number;
+  total_likes_received: number;
+  total_passes_sent: number;
+  total_passes_received: number;
+  total_mutual_matches: number;
+  match_rate: number;
+  response_rate: number;
+  daily_analytics: DailyAnalytics[];
+}
+
+export interface AnalyticsInsights {
+  summary: AnalyticsSummary;
+  peak_activity_day?: string;
+  best_match_day?: string;
+  average_daily_views: number;
+  average_daily_likes_received: number;
+  recommendation: string;
+}

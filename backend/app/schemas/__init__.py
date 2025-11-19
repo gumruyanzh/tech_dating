@@ -8,6 +8,13 @@ from .tech_profile import (
     WorkExperienceCreate,
     WorkExperienceResponse,
 )
+from .match import MatchCreate, MatchResponse, MutualMatchResponse
+from .analytics import (
+    MatchAnalyticsResponse,
+    DailyAnalytics,
+    AnalyticsSummary,
+    AnalyticsInsights,
+)
 
 __all__ = [
     "UserCreate",
@@ -20,4 +27,11 @@ __all__ = [
     "TechSkillResponse",
     "WorkExperienceCreate",
     "WorkExperienceResponse",
+    "MatchCreate",
+    "MatchResponse",
+    "MutualMatchResponse",
+    "MatchAnalyticsResponse",
+    "DailyAnalytics",
+    "AnalyticsSummary",
+    "AnalyticsInsights",
 ]
