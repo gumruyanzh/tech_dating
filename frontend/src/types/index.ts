@@ -26,6 +26,8 @@ export interface User {
   bio?: string;
   githubUrl?: string;
   linkedinUrl?: string;
+  isPremium?: boolean;
+  premiumUntil?: string;
   createdAt: string;
 }
 
@@ -76,4 +78,41 @@ export interface TechProfile {
   work_experiences: WorkExperience[];
   created_at?: string;
   updated_at?: string;
+}
+
+// Swipe types (TDP-31)
+export interface SwipeCreate {
+  swiped_profile_id: number;
+  direction: 'left' | 'right';
+}
+
+export interface SwipeResponse {
+  id: number;
+  user_id: number;
+  swiped_profile_id: number;
+  direction: 'left' | 'right';
+  created_at: string;
+  is_match: boolean;
+}
+
+export interface SwipeLimitResponse {
+  swipes_today: number;
+  swipes_remaining: number | null;  // null means unlimited (premium)
+  is_premium: boolean;
+  daily_limit: number | null;  // null means unlimited (premium)
+}
+
+export interface MatchResponse {
+  id: number;
+  user_id: number;
+  matched_user_id: number;
+  created_at: string;
+}
+
+export interface SwipeStatsResponse {
+  total_swipes: number;
+  total_likes: number;
+  total_passes: number;
+  total_matches: number;
+  swipes_today: number;
 }

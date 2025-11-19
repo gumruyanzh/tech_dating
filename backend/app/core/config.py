@@ -10,6 +10,10 @@ class Settings(BaseSettings):
     UPLOAD_DIR: str = "uploads/profile_photos"
     MAX_FILE_SIZE: int = 5 * 1024 * 1024  # 5MB
 
+    # Swipe limits
+    DAILY_SWIPE_LIMIT_FREE: int = 50
+    DAILY_SWIPE_LIMIT_PREMIUM: Optional[int] = None  # None means unlimited
+
     class Config:
         env_file = ".env"
 

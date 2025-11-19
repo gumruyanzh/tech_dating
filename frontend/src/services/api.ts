@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { TechProfile, TechSkill, WorkExperience, User } from '../types';
+import { TechProfile, TechSkill, WorkExperience, User, SwipeCreate, SwipeResponse, SwipeLimitResponse, MatchResponse, SwipeStatsResponse } from '../types';
 
 const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:8000/api/v1';
 
@@ -72,6 +72,32 @@ export const deleteWorkExperience = async (userId: number, experienceId: number)
 // Browse profiles
 export const listTechProfiles = async (skip: number = 0, limit: number = 20) => {
   const response = await api.get<TechProfile[]>(`/tech-profiles/?skip=${skip}&limit=${limit}`);
+  return response.data;
+};
+
+// Swipe API (TDP-31)
+export const getSwipeLimit = async () => {
+  const response = await api.get<SwipeLimitResponse>('/swipes/limit');
+  return response.data;
+};
+
+export const createSwipe = async (swipeData: SwipeCreate) => {
+  const response = await api.post<SwipeResponse>('/swipes/', swipeData);
+  return response.data;
+};
+
+export const getSwipeStats = async () => {
+  const response = await api.get<SwipeStatsResponse>('/swipes/stats');
+  return response.data;
+};
+
+export const getMatches = async () => {
+  const response = await api.get<MatchResponse[]>('/swipes/matches');
+  return response.data;
+};
+
+export const getAvailableProfiles = async (skip: number = 0, limit: number = 20) => {
+  const response = await api.get<TechProfile[]>(`/swipes/available-profiles?skip=${skip}&limit=${limit}`);
   return response.data;
 };
 

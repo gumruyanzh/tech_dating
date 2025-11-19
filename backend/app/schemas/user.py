@@ -19,6 +19,8 @@ class UserResponse(BaseModel):
     email: str
     full_name: str
     is_active: bool
+    is_premium: bool
+    premium_until: Optional[datetime]
     created_at: datetime
 
     class Config:

@@ -36,6 +36,28 @@ A modern dating platform designed specifically for tech professionals to connect
   - Technologies used per position
   - Timeline view of career progression
 
+### Swipe & Match System (TDP-31)
+- **Smart Swipe Functionality**:
+  - Swipe left to pass, right to like profiles
+  - Automatic match detection on mutual likes
+  - Profile availability filtering (never see the same profile twice)
+
+- **Premium User Benefits**:
+  - **Unlimited swipes** for premium users
+  - Free users limited to 50 swipes per day
+  - Automatic daily limit reset at midnight
+  - Premium status with expiration tracking
+
+- **Match Management**:
+  - View all your matches in one place
+  - Real-time match notifications
+  - Match history tracking
+
+- **Swipe Statistics**:
+  - Total swipes, likes, and passes
+  - Match success rate
+  - Daily swipe usage tracking
+
 ## Tech Stack
 
 ### Backend
@@ -209,6 +231,124 @@ Content-Type: application/json
 - `400 Bad Request`: Validation errors
 - `409 Conflict`: Email already exists
 - `500 Internal Server Error`: Server error
+
+### Swipe Endpoints (TDP-31)
+
+#### Get Swipe Limit
+```http
+GET /api/v1/swipes/limit
+Authorization: Bearer <token>
+```
+
+**Response (200 OK):**
+```json
+{
+  "swipes_today": 10,
+  "swipes_remaining": 40,
+  "is_premium": false,
+  "daily_limit": 50
+}
+```
+
+**Premium User Response:**
+```json
+{
+  "swipes_today": 150,
+  "swipes_remaining": null,
+  "is_premium": true,
+  "daily_limit": null
+}
+```
+*Note: `null` values indicate unlimited swipes for premium users*
+
+#### Create Swipe
+```http
+POST /api/v1/swipes/
+Authorization: Bearer <token>
+Content-Type: application/json
+
+{
+  "swiped_profile_id": 123,
+  "direction": "right"
+}
+```
+
+**Response (201 Created):**
+```json
+{
+  "id": 456,
+  "user_id": 789,
+  "swiped_profile_id": 123,
+  "direction": "right",
+  "created_at": "2024-01-01T00:00:00Z",
+  "is_match": true
+}
+```
+
+**Error Responses:**
+- `400 Bad Request`: Invalid direction or swiping on own profile
+- `404 Not Found`: Profile not found
+- `409 Conflict`: Already swiped on this profile
+- `429 Too Many Requests`: Daily swipe limit reached (free users only)
+
+#### Get Swipe Statistics
+```http
+GET /api/v1/swipes/stats
+Authorization: Bearer <token>
+```
+
+**Response (200 OK):**
+```json
+{
+  "total_swipes": 120,
+  "total_likes": 80,
+  "total_passes": 40,
+  "total_matches": 25,
+  "swipes_today": 10
+}
+```
+
+#### Get Matches
+```http
+GET /api/v1/swipes/matches
+Authorization: Bearer <token>
+```
+
+**Response (200 OK):**
+```json
+[
+  {
+    "id": 1,
+    "user_id": 789,
+    "matched_user_id": 123,
+    "created_at": "2024-01-01T00:00:00Z"
+  }
+]
+```
+
+#### Get Available Profiles
+```http
+GET /api/v1/swipes/available-profiles?skip=0&limit=20
+Authorization: Bearer <token>
+```
+
+Returns profiles that the user hasn't swiped on yet.
+
+**Response (200 OK):**
+```json
+[
+  {
+    "id": 1,
+    "user_id": 123,
+    "bio": "Full-stack developer...",
+    "profile_photo_url": "/uploads/photo.jpg",
+    "years_of_experience": 5,
+    "job_title": "Senior Developer",
+    "skills": [...],
+    "work_experiences": [...]
+  }
+]
+```
 
 ### Health Check
 ```http
