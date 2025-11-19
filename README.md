@@ -40,7 +40,7 @@ A modern dating platform designed specifically for tech professionals to connect
 
 ### Backend
 - **Runtime**: Node.js with TypeScript
-- **Framework**: Express.js (Node.js) / FastAPI (Python)
+- **Framework**: Express.js
 - **Database**: PostgreSQL with Prisma ORM
 - **Authentication**: JWT (JSON Web Tokens)
 - **Password Hashing**: bcrypt

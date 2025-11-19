@@ -3,22 +3,8 @@ node_modules/
 .pnp
 .pnp.js
 
-# Python
-__pycache__/
-*.py[cod]
-*$py.class
-*.so
-.Python
-venv/
-env/
-ENV/
-*.egg-info/
-
 # Testing
 coverage/
-.coverage
-htmlcov/
-.pytest_cache/
 
 # Production
 build/
