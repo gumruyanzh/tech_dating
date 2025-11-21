@@ -236,6 +236,31 @@ def list_tech_profiles(
     limit: int = 20,
     db: Session = Depends(get_db)
 ):
-    """List all tech profiles (for browsing/matching)"""
-    profiles = db.query(TechProfile).offset(skip).limit(limit).all()
+    """
+    List all tech profiles (for browsing/matching).
+    Profiles are sorted by priority score, with premium users appearing first.
+    """
+    from app.services.priority_service import calculate_profile_priority_score
+
+    # Fetch profiles with their associated users, ordered by priority score
+    profiles = (
+        db.query(TechProfile)
+        .join(User, TechProfile.user_id == User.id)
+        .order_by(TechProfile.profile_priority_score.desc(), TechProfile.created_at.desc())
+        .offset(skip)
+        .limit(limit)
+        .all()
+    )
+
+    # Update priority scores on-the-fly for accurate ordering
+    # (In production, this should be done via a background job)
+    for profile in profiles:
+        user = db.query(User).filter(User.id == profile.user_id).first()
+        if user:
+            new_score = calculate_profile_priority_score(profile, user)
+            if abs(new_score - profile.profile_priority_score) > 0.01:
+                profile.profile_priority_score = new_score
+
+    db.commit()
+
     return profiles

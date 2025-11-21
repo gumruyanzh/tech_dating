@@ -80,6 +80,10 @@ class TechProfileResponse(BaseModel):
     years_of_experience: int
     job_title: Optional[str] = None
     company: Optional[str] = None
+    profile_priority_score: float = 0.0
+    is_featured: bool = False
+    feature_expiry_date: Optional[datetime] = None
+    profile_views_count: int = 0
     skills: List[TechSkillResponse] = []
     work_experiences: List[WorkExperienceResponse] = []
     created_at: datetime

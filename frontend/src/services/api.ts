@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { TechProfile, TechSkill, WorkExperience, User } from '../types';
+import { TechProfile, TechSkill, WorkExperience, User, UserSubscriptionUpdate } from '../types';
 
 const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:8000/api/v1';
 
@@ -18,6 +18,16 @@ export const registerUser = async (userData: { email: string; password: string; 
 
 export const loginUser = async (credentials: { email: string; password: string }) => {
   const response = await api.post('/users/login', credentials);
+  return response.data;
+};
+
+export const getUser = async (userId: number) => {
+  const response = await api.get<User>(`/users/${userId}`);
+  return response.data;
+};
+
+export const updateUserSubscription = async (userId: number, subscriptionData: UserSubscriptionUpdate) => {
+  const response = await api.put<User>(`/users/${userId}/subscription`, subscriptionData);
   return response.data;
 };
 

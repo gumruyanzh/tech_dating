@@ -14,6 +14,12 @@ export interface RegisterFormData {
   linkedinUrl?: string;
 }
 
+export enum SubscriptionTier {
+  BASIC = 'basic',
+  PREMIUM = 'premium',
+  ELITE = 'elite',
+}
+
 export interface User {
   id: string;
   email: string;
@@ -26,7 +32,15 @@ export interface User {
   bio?: string;
   githubUrl?: string;
   linkedinUrl?: string;
+  subscription_tier: SubscriptionTier;
+  subscription_active: boolean;
+  subscription_expiry_date?: string;
   createdAt: string;
+}
+
+export interface UserSubscriptionUpdate {
+  subscription_tier: SubscriptionTier;
+  subscription_expiry_date?: string;
 }
 
 export interface AuthResponse {
@@ -72,6 +86,10 @@ export interface TechProfile {
   years_of_experience: number;
   job_title?: string;
   company?: string;
+  profile_priority_score?: number;
+  is_featured?: boolean;
+  feature_expiry_date?: string;
+  profile_views_count?: number;
   skills: TechSkill[];
   work_experiences: WorkExperience[];
   created_at?: string;

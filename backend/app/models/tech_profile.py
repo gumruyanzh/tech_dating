@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, Text, ForeignKey, DateTime, Table
+from sqlalchemy import Column, Integer, String, Text, ForeignKey, DateTime, Table, Float, Boolean
 from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
 from app.core.database import Base
@@ -17,6 +17,13 @@ class TechProfile(Base):
     years_of_experience = Column(Integer, default=0)
     job_title = Column(String, nullable=True)
     company = Column(String, nullable=True)
+
+    # Priority visibility fields for premium users
+    profile_priority_score = Column(Float, default=0.0, nullable=False, index=True)
+    is_featured = Column(Boolean, default=False, nullable=False)
+    feature_expiry_date = Column(DateTime(timezone=True), nullable=True)
+    profile_views_count = Column(Integer, default=0, nullable=False)
+
     created_at = Column(DateTime(timezone=True), server_default=func.now())
     updated_at = Column(DateTime(timezone=True), onupdate=func.now())
 
